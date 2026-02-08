@@ -1,0 +1,39 @@
+# Default evaluation configuration
+# Matches DeepSeek-R1 evaluation methodology
+
+# Model settings
+model:
+  name: "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+  revision: "main"
+  dtype: "bfloat16"
+  trust_remote_code: false
+
+# Generation parameters (matching DeepSeek evaluation)
+generation:
+  temperature: 0.6
+  top_p: 0.95
+  max_model_length: 32768
+  max_new_tokens: 32768
+
+# Benchmarks to evaluate
+# Available: math_500, aime24, aime25, gpqa, lcb, lcb_v4
+benchmarks:
+  - math_500
+
+# Recommended responses per query for reliable pass@1:
+#   math_500: 4
+#   aime24:   64  (only 30 problems, needs high sample count)
+#   aime25:   64
+#   gpqa:     8
+#   lcb:      16
+#   lcb_v4:   16
+
+# Parallelism
+parallelism:
+  data_parallel_size: 1
+  tensor_parallel: false
+  num_gpus: 1
+  gpu_memory_utilization: 0.8
+
+# Output
+output_dir: "data/evals"
